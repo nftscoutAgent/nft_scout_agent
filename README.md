@@ -3,10 +3,10 @@
 **An AI upside-signal agent for NFT collections — it reads the chain, researches the
 narrative, and hands you a ranked read. It never touches your wallet.**
 
-NFT Scout looks at any NFT collection on Ethereum, Polygon, or Base, pulls **fresh
-on-chain signals**, layers on **live web research** through your choice of LLM, and returns
-one score, the signals behind it, and a plain-English take — so you decide with more than a
-floor price and a vibe.
+NFT Scout looks at any NFT collection on Ethereum, Polygon, Base, or Robinhood Chain, pulls
+**fresh on-chain signals**, layers on **live web research** through your choice of LLM, and
+returns one score, the signals behind it, and a plain-English take — so you decide with more
+than a floor price and a vibe.
 
 It is **advisory by design**. NFT Scout recommends and explains; it does **not** buy, bid,
 or move funds. Ever.
@@ -93,7 +93,9 @@ not by exposing the method:
 - **Private** (hosted): the exact data sources, weights, thresholds, and prompts that make
   the scores good.
 
-Multi-chain from day one: **Ethereum · Polygon · Base**.
+Multi-chain from day one: **Ethereum · Polygon · Base · Robinhood Chain**. Where a chain
+has no marketplace aggregator (Robinhood), NFT Scout drops floor price and reads distribution
+and activity instead — and tells you so, rather than pretending it has a number it doesn't.
 
 ---
 
@@ -103,6 +105,7 @@ Multi-chain from day one: **Ethereum · Polygon · Base**.
 - [x] Ranked collection watchlist
 - [x] Multi-provider LLM narrative (Claude · Gemini · ChatGPT)
 - [x] Live web-grounded catalyst/risk research
+- [x] Robinhood Chain support (distribution + activity, via Blockscout)
 - [ ] More chains and marketplaces
 - [ ] Wallet-gated tiers for higher research quotas
 - [ ] Alert channel for watched collections

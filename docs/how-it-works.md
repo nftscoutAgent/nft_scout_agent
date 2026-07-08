@@ -55,8 +55,12 @@ specifics.
 
 ## Chains
 
-Ethereum, Polygon, and Base at launch. The signal set is chain-agnostic; adding a chain is a
-configuration change, not new signals.
+Ethereum, Polygon, Base, and Robinhood Chain. The signal set is chain-agnostic; adding a
+chain is a configuration change. Data source varies by chain: marketplace-backed chains use
+an NFT aggregator (floor, momentum, distribution); chains without an aggregator (Robinhood)
+read metadata, holders, and timestamped transfers directly from a block explorer — so floor
+is reported as *not available* rather than faked, and the score leans on distribution and
+activity.
 
 ## What it does not do
 
