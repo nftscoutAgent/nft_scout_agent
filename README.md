@@ -46,13 +46,24 @@ Pulled live per request — not a stale cached feed:
 
 | Signal | What it tells you |
 |---|---|
-| **Floor price** | The live floor across marketplaces |
-| **Transfer activity / momentum** | Is trading *accelerating* or *cooling* over the last 7 days |
+| **Floor price** | The live floor, shown in the collection's own trading currency (ETH, WETH, USDC…) — never a guessed unit |
+| **Activity / momentum** | Is trading *accelerating* or *cooling* right now |
 | **Turnover** | How much of the supply is actually changing hands |
 | **Holder distribution** | Well-spread vs. concentrated (whale risk) |
 
 These roll up into a **0–100 signal score** with a `high / medium / low` confidence flag
 based on how much data was actually available.
+
+### The watchlist — browse, don't just query
+
+Open any chain and get a **ranked, live watchlist** you can flip between three lenses:
+
+- **Trending** — collections heating up on recent volume
+- **Top** — the largest by market cap
+- **New** — freshly launched collections
+
+It loads in a second or two, every card carries its score, its signals, and its floor in the
+right currency — so you can scan the whole board at a glance, then dig into any one.
 
 ### 2. Narrative research (multi-model, web-grounded)
 
@@ -102,10 +113,11 @@ and activity instead — and tells you so, rather than pretending it has a numbe
 ## Roadmap
 
 - [x] Fresh on-chain signal scoring (floor · momentum · distribution) across ETH / Polygon / Base
-- [x] Ranked collection watchlist
+- [x] Ranked watchlist — **Trending · Top · New**, per chain, loads in seconds
+- [x] Floor shown in each collection's native trading currency (ETH · WETH · USDC · …)
 - [x] Multi-provider LLM narrative (Claude · Gemini · ChatGPT)
 - [x] Live web-grounded catalyst/risk research
-- [x] Robinhood Chain support (distribution + activity, via Blockscout)
+- [x] Robinhood Chain support
 - [ ] More chains and marketplaces
 - [ ] Wallet-gated tiers for higher research quotas
 - [ ] Alert channel for watched collections

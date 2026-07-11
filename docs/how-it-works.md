@@ -27,16 +27,30 @@ A two-layer read on any NFT collection. Nothing here exposes the exact weights o
 Read live at request time, so momentum reflects the last ~7 days rather than a stale
 snapshot:
 
-- **Floor** — the live floor across marketplaces.
-- **Activity momentum** — transfer velocity in the recent half of a 7-day window vs. the
-  earlier half. Accelerating = "heating"; decelerating = "cooling".
-- **Turnover** — recent transfers as a share of total supply.
+- **Floor** — the live floor, reported in the collection's own trading currency (ETH, WETH,
+  USDC, …) rather than assumed from the chain, so the number is never mislabelled.
+- **Activity momentum** — recent trading pace vs. its own longer-run pace.
+  Accelerating = "heating"; decelerating = "cooling".
+- **Turnover** — recent activity as a share of total supply.
 - **Distribution** — unique holders vs. supply. Well-spread scores higher; concentrated
   flags whale risk.
 
 Each signal contributes to a 0–100 score and is surfaced as a labelled chip
 (e.g. *Activity heating*, *Concentrated*, *Live floor*) so the score is never a black box.
 `confidence` reflects how many signals had usable data.
+
+## The watchlist
+
+Beyond scanning a single contract, every chain has a **ranked, live watchlist** with three
+lenses you can switch between instantly:
+
+- **Trending** — ranked by recent trading volume (what's heating up now)
+- **Top** — ranked by market cap (the established names)
+- **New** — the most recently launched collections
+
+Each card shows its score, its signals, and its floor in the right currency, and the board
+loads in a second or two — so the common case (browse what's moving on a chain, then dig in)
+is fast, and the per-contract deep read is there when you want it.
 
 ## Narrative research
 
