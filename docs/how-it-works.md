@@ -1,80 +1,78 @@
 # How NFT Scout works
 
-A two-layer read on any NFT collection. Nothing here exposes the exact weights or thresholds
-— those are hosted — but this is the full signal vocabulary and the pipeline shape.
+A two-step read on any NFT collection. Nothing here exposes the exact scoring model or
+research prompts — those are hosted — but this is the full signal vocabulary and the shape.
 
 ## Pipeline
 
 ```
-  contract + chain
+  contract + chain (auto-detected)
         │
         ▼
   ┌───────────────────┐     fresh, per-request
-  │  On-chain signals │  ─  floor · transfer momentum · turnover · holder distribution
+  │  On-chain signals │  ─  floor · volume momentum · turnover · holder distribution
   └───────────────────┘
-        │  → signal score 0–100 + confidence
+        │  → health score 0–100 + confidence + official/social links
         ▼
-  ┌───────────────────┐     your chosen model, live web search
-  │ Narrative research│  ─  sentiment · catalysts · risks · summary
+  ┌───────────────────┐     on demand · live web research
+  │   AI Deep Scan    │  ─  verdict · catalysts · serious risks · X read · sources
   └───────────────────┘
         │
         ▼
   ranked read  (advisory — never buys)
 ```
 
-## On-chain signals
+## Step 1 — On-chain signals
 
-Read live at request time, so momentum reflects the last ~7 days rather than a stale
-snapshot:
+Read live at request time, so momentum reflects recent activity rather than a stale snapshot:
 
 - **Floor** — the live floor, reported in the collection's own trading currency (ETH, WETH,
   USDC, …) rather than assumed from the chain, so the number is never mislabelled.
-- **Activity momentum** — recent trading pace vs. its own longer-run pace.
+- **Volume momentum** — recent trading pace vs. its own longer-run pace.
   Accelerating = "heating"; decelerating = "cooling".
 - **Turnover** — recent activity as a share of total supply.
 - **Distribution** — unique holders vs. supply. Well-spread scores higher; concentrated
   flags whale risk.
 
-Each signal contributes to a 0–100 score and is surfaced as a labelled chip
-(e.g. *Activity heating*, *Concentrated*, *Live floor*) so the score is never a black box.
-`confidence` reflects how many signals had usable data.
+Each signal contributes to a **0–100 health score** and is surfaced as a labelled chip
+(e.g. *Volume heating*, *Concentrated*, *Live floor*) so the score is never a black box.
+`confidence` reflects how much data was actually available. The card also links the
+collection's marketplace, block explorer, and — where they exist — official website, X,
+Discord and Telegram.
 
 ## The watchlist
 
-Beyond scanning a single contract, every chain has a **ranked, live watchlist** with three
-lenses you can switch between instantly:
+Beyond scanning a single contract, every chain has a **ranked, live, paginated watchlist**
+with three lenses you switch between instantly:
 
-- **Trending** — ranked by recent trading volume (what's heating up now)
-- **Top** — ranked by market cap (the established names)
+- **Trending** — heating up on recent trading volume
+- **Top** — the largest, most established names
 - **New** — the most recently launched collections
 
-Each card shows its score, its signals, and its floor in the right currency, and the board
-loads in a second or two — so the common case (browse what's moving on a chain, then dig in)
-is fast, and the per-contract deep read is there when you want it.
+Each card carries its score, its signals, its floor in the right currency, and a **Deep Scan**
+button.
 
-## Narrative research
+## Step 2 — AI Deep Scan
 
-On-chain numbers can't see catalysts. The narrative layer sends the collection and its
-on-chain signals to an LLM **with a live web-search tool** and asks for a structured read:
+On-chain numbers can't see catalysts, a doxxed team, or a community meltdown. On demand, the
+Deep Scan runs a web-grounded AI research pass on top of the on-chain read and returns a tight,
+structured report:
 
-- `sentiment`: bullish / neutral / bearish / unknown
+- `verdict`: accumulate / watch / avoid / unknown, with an upside score
 - `catalysts`: recent, verifiable positives
-- `risks`: recent, verifiable negatives
-- `summary`: 2–3 sentences
+- `risks`: **only** genuinely dangerous, collection-specific red flags
+- `x_read`: a one-line read of the collection's official X account
+- `sources`: the pages the research actually used, linked
 
-Provider is your choice — **Claude**, **Gemini**, or **ChatGPT** — each using its native web
-search. A `web ✓` badge marks results where the model actually reached the web; otherwise it
-falls back to model knowledge and says so. The prompt forbids inventing unverifiable
-specifics.
+It uses leading AI models with live web search, and is prompted to **flag what it can't verify
+instead of inventing it** — no fabricated partnerships, dates, or prices. Every scan is saved to
+your history to re-open later.
 
 ## Chains
 
-Ethereum, Polygon, Base, and Robinhood Chain. The signal set is chain-agnostic; adding a
-chain is a configuration change. Data source varies by chain: marketplace-backed chains use
-an NFT aggregator (floor, momentum, distribution); chains without an aggregator (Robinhood)
-read metadata, holders, and timestamped transfers directly from a block explorer — so floor
-is reported as *not available* rather than faked, and the score leans on distribution and
-activity.
+Ethereum, Polygon, Base, and Robinhood Chain. The signal set is chain-agnostic; adding a chain
+is a configuration change. Where a collection doesn't expose a value like a floor price, it is
+reported as *not available* rather than faked, and the score leans on distribution and activity.
 
 ## What it does not do
 

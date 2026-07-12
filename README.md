@@ -1,94 +1,72 @@
 # NFT Scout 🔭
 
-**An AI upside-signal agent for NFT collections — it reads the chain, researches the
-narrative, and hands you a ranked read. It never touches your wallet.**
+**An AI upside-signal agent for NFT collections — it reads the chain, then runs a deep AI
+research pass, and hands you a ranked read. It never touches your wallet.**
+
+🌐 [nftscout.info](https://nftscout.info) · 𝕏 [@nftscount](https://x.com/nftscount)
 
 NFT Scout looks at any NFT collection on Ethereum, Polygon, Base, or Robinhood Chain, pulls
-**fresh on-chain signals**, layers on **live web research** through your choice of LLM, and
-returns one score, the signals behind it, and a plain-English take — so you decide with more
-than a floor price and a vibe.
+**fresh on-chain signals** for an instant health score, then — on demand — runs a **Deep Scan**
+that researches the live web and returns a verdict, catalysts, serious risks, official links,
+and a read on the project's X account. You decide with more than a floor price and a vibe.
 
-It is **advisory by design**. NFT Scout recommends and explains; it does **not** buy, bid,
-or move funds. Ever.
-
-```
-scout "0xBC4C…f13d" on ethereum   →   {
-                                        "score": 62,          // 0–100 signal score
-                                        "confidence": "high",
-                                        "signals": ["Activity heating",
-                                                    "Well distributed"],
-                                        "narrative": {
-                                          "sentiment": "neutral",
-                                          "catalysts": [ … from live web search … ],
-                                          "risks":     [ … ]
-                                        }
-                                      }
-```
+It is **advisory by design**. NFT Scout recommends and explains; it does **not** buy, bid, or
+move funds. Ever.
 
 ---
 
-## Why it exists
+## The two-step read
 
-Most "NFT alpha" is either a stale floor price or a screenshot of someone's conviction.
-Neither tells you whether a collection is *heating up* or *cooling off* right now, and
-neither separates a healthy, well-distributed collection from a thin, whale-controlled one.
+**Step 1 · On-chain score (instant).** Paste any NFT contract — the chain is auto-detected —
+or pick one from the live watchlist. You get a **0–100 health score** with a confidence flag
+and labelled signal chips (e.g. *Volume heating*, *Well distributed*, *Live floor*), plus the
+collection's marketplace, explorer, and official social links.
 
-NFT Scout turns that judgment into **signals you can inspect** — every score comes with the
-evidence, a confidence level, and an explicit "these are signals, not certainty" stance.
+**Step 2 · AI Deep Scan (on demand).** Hit **Deep Scan** and the agent runs a deep, web-grounded
+research pass on top of the on-chain read and returns a tight, scannable report:
+
+- **Verdict** — `accumulate` · `watch` · `avoid` · `unknown`, with an upside score
+- **Catalysts** — recent, verifiable positives (mints, tokens, games, listings, partnerships)
+- **Serious risks** — only genuinely dangerous red flags (rugs, lawsuits, dead projects,
+  wash-trading) — no filler "the market is soft" noise
+- **Official & social** — the project's real website, X, Discord and Telegram
+- **X account read** — a one-line take on the collection's X: activity, reach, and credibility
+- **Sources** — the actual pages the research used, linked
+
+The research is hard-wired to **flag what it can't verify instead of inventing it** — no
+fabricated partnerships, dates, or prices.
 
 ---
 
-## What it scores
+## The watchlist — browse, don't just query
 
-### 1. On-chain signals (fresh, quantitative)
-
-Pulled live per request — not a stale cached feed:
-
-| Signal | What it tells you |
-|---|---|
-| **Floor price** | The live floor, shown in the collection's own trading currency (ETH, WETH, USDC…) — never a guessed unit |
-| **Activity / momentum** | Is trading *accelerating* or *cooling* right now |
-| **Turnover** | How much of the supply is actually changing hands |
-| **Holder distribution** | Well-spread vs. concentrated (whale risk) |
-
-These roll up into a **0–100 signal score** with a `high / medium / low` confidence flag
-based on how much data was actually available.
-
-### The watchlist — browse, don't just query
-
-Open any chain and get a **ranked, live watchlist** you can flip between three lenses:
+Open any chain and get a **ranked, live watchlist**, paginated so it stays fast, with three
+lenses you flip between instantly:
 
 - **Trending** — collections heating up on recent volume
-- **Top** — the largest by market cap
+- **Top** — the largest, most established names
 - **New** — freshly launched collections
 
-It loads in a second or two, every card carries its score, its signals, and its floor in the
-right currency — so you can scan the whole board at a glance, then dig into any one.
+Every card carries its score, its signals, its floor in the right currency, and a **Deep Scan**
+button — so you can scan the whole board at a glance, then run a full AI read on anything that
+catches your eye.
 
-### 2. Narrative research (multi-model, web-grounded)
+---
 
-On-chain data can't see a partnership, an upcoming mint, or a community meltdown. So NFT
-Scout asks an LLM to **search the live web** for recent catalysts and risks, then return a
-structured read: sentiment, catalysts, risks, and a short summary.
+## Scan history & wallet
 
-You choose the model:
-
-- **Claude** (Anthropic) — with live web search
-- **Gemini** (Google) — with Google Search grounding
-- **ChatGPT** (OpenAI) — with web search
-
-The prompt is hard-wired to **flag what it can't verify instead of inventing it** — no
-fabricated partnerships, dates, or prices.
+- **History** — every scan is saved. Re-open a past read instantly, or clear what you don't need.
+- **Connect wallet** — connect to unlock your **daily Deep Scan allowance**. Higher tiers (more
+  Deep Scans per day) are on the way, gated by the upcoming NFT Scout token.
 
 ---
 
 ## The stance: signals, not certainty
 
 - **It never auto-buys.** There is no transaction path in the product. It reads and reports.
-- **Scores are signals, not predictions.** A high score means the on-chain and narrative
-  signals lean positive right now — not that a number will go up.
-- **The narrative is AI-generated.** Every narrative ships with a disclaimer and, where the
-  model actually reached the web, a `web ✓` badge so you know it isn't guessing from memory.
+- **Scores are signals, not predictions.** A high score means the on-chain and research signals
+  lean positive right now — not that a number will go up.
+- **The Deep Scan is AI-generated** and web-grounded, with its sources linked so you can check.
 
 Treat every output as a starting point for your own diligence, not a green light.
 
@@ -101,26 +79,28 @@ not by exposing the method:
 
 - **Public** (the product): the dashboard, the signal vocabulary, this introduction —
   everything needed to *understand and use* the agent.
-- **Private** (hosted): the exact data sources, weights, thresholds, and prompts that make
+- **Private** (hosted): the exact data sources, scoring model, and research prompts that make
   the scores good.
 
-Multi-chain from day one: **Ethereum · Polygon · Base · Robinhood Chain**. Where a chain
-has no marketplace aggregator (Robinhood), NFT Scout drops floor price and reads distribution
-and activity instead — and tells you so, rather than pretending it has a number it doesn't.
+Multi-chain from day one: **Ethereum · Polygon · Base · Robinhood Chain**. Where a collection
+doesn't expose a value like a floor price, NFT Scout says so and leans on distribution and
+activity — rather than pretending it has a number it doesn't.
 
 ---
 
 ## Roadmap
 
-- [x] Fresh on-chain signal scoring (floor · momentum · distribution) across ETH / Polygon / Base
-- [x] Ranked watchlist — **Trending · Top · New**, per chain, loads in seconds
+- [x] Instant on-chain health score across ETH · Polygon · Base · Robinhood
+- [x] Ranked, paginated watchlist — **Trending · Top · New**, per chain
 - [x] Floor shown in each collection's native trading currency (ETH · WETH · USDC · …)
-- [x] Multi-provider LLM narrative (Claude · Gemini · ChatGPT)
-- [x] Live web-grounded catalyst/risk research
-- [x] Robinhood Chain support
+- [x] **AI Deep Scan** — verdict, catalysts, serious risks, sources, web-grounded
+- [x] Official & social links + an AI read of the collection's X account
+- [x] Auto chain detection on scan
+- [x] Scan history — save, re-open, delete
+- [x] Wallet connect + daily Deep Scan allowance
+- [ ] Token-gated tiers for higher Deep Scan quotas
 - [ ] More chains and marketplaces
-- [ ] Wallet-gated tiers for higher research quotas
-- [ ] Alert channel for watched collections
+- [ ] Alerts for watched collections
 
 ---
 
