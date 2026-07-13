@@ -5,13 +5,14 @@ research pass, and hands you a ranked read. It never touches your wallet.**
 
 🌐 [nftscout.info](https://nftscout.info) · 𝕏 [@nftscount](https://x.com/nftscount)
 
-NFT Scout looks at any NFT collection on Ethereum, Polygon, Base, or Robinhood Chain, pulls
+NFT Scout looks at any NFT collection on Ethereum, Polygon, or Base, pulls
 **fresh on-chain signals** for an instant health score, then — on demand — runs a **Deep Scan**
 that researches the live web and returns a verdict, catalysts, serious risks, official links,
 and a read on the project's X account. You decide with more than a floor price and a vibe.
 
-It is **advisory by design**. NFT Scout recommends and explains; it does **not** buy, bid, or
-move funds. Ever.
+It is **advisory by default** — today NFT Scout recommends and explains, and never moves your
+funds without you. Opt-in **automated trading**, where you let the agent buy and sell on your
+behalf within limits you set, is on the roadmap.
 
 ---
 
@@ -53,6 +54,15 @@ catches your eye.
 
 ---
 
+## Market pulse — live, not cached
+
+The watchlist is a read on the **market right now**: which collections are heating up, which are
+established, which just launched — with each collection's floor in its own trading currency and
+its momentum surfaced as a chip. It refreshes per request, so what you see reflects the market at
+that moment, not a stale snapshot.
+
+---
+
 ## Scan history & wallet
 
 - **History** — every scan is saved. Re-open a past read instantly, or clear what you don't need.
@@ -63,7 +73,8 @@ catches your eye.
 
 ## The stance: signals, not certainty
 
-- **It never auto-buys.** There is no transaction path in the product. It reads and reports.
+- **Advisory by default.** Today it reads and reports — it never moves funds without you.
+  Automated trading is opt-in and on the roadmap: you set the limits, you stay in control.
 - **Scores are signals, not predictions.** A high score means the on-chain and research signals
   lean positive right now — not that a number will go up.
 - **The Deep Scan is AI-generated** and web-grounded, with its sources linked so you can check.
@@ -82,7 +93,7 @@ not by exposing the method:
 - **Private** (hosted): the exact data sources, scoring model, and research prompts that make
   the scores good.
 
-Multi-chain from day one: **Ethereum · Polygon · Base · Robinhood Chain**. Where a collection
+Multi-chain from day one: **Ethereum · Polygon · Base**. Where a collection
 doesn't expose a value like a floor price, NFT Scout says so and leans on distribution and
 activity — rather than pretending it has a number it doesn't.
 
@@ -90,8 +101,9 @@ activity — rather than pretending it has a number it doesn't.
 
 ## Roadmap
 
-- [x] Instant on-chain health score across ETH · Polygon · Base · Robinhood
+- [x] Instant on-chain health score across ETH · Polygon · Base
 - [x] Ranked, paginated watchlist — **Trending · Top · New**, per chain
+- [x] Live market pulse — floors, momentum, and fresh rankings per request
 - [x] Floor shown in each collection's native trading currency (ETH · WETH · USDC · …)
 - [x] **AI Deep Scan** — verdict, catalysts, serious risks, sources, web-grounded
 - [x] Official & social links + an AI read of the collection's X account
@@ -99,6 +111,7 @@ activity — rather than pretending it has a number it doesn't.
 - [x] Scan history — save, re-open, delete
 - [x] Wallet connect + daily Deep Scan allowance
 - [ ] Token-gated tiers for higher Deep Scan quotas
+- [ ] **Opt-in automated trading** — let the agent buy and sell on your behalf, within limits you set
 - [ ] More chains and marketplaces
 - [ ] Alerts for watched collections
 
@@ -107,8 +120,8 @@ activity — rather than pretending it has a number it doesn't.
 ## Disclaimer
 
 NFT Scout is an information tool, not financial advice. NFTs are volatile and illiquid.
-Signals can be wrong. The agent never custodies funds and never executes trades — every
-decision, and every consequence, is yours.
+Signals can be wrong. Today the agent does not execute trades; any future automated trading
+will be opt-in and bounded by limits you set — every decision, and every consequence, is yours.
 
 ## License
 

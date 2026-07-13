@@ -70,11 +70,13 @@ your history to re-open later.
 
 ## Chains
 
-Ethereum, Polygon, Base, and Robinhood Chain. The signal set is chain-agnostic; adding a chain
+Ethereum, Polygon, and Base. The signal set is chain-agnostic; adding a chain
 is a configuration change. Where a collection doesn't expose a value like a floor price, it is
 reported as *not available* rather than faked, and the score leans on distribution and activity.
 
-## What it does not do
+## Today's stance, and what's next
 
-- No transactions. No custody. No auto-buy. It reads and reports.
+- Advisory by default: it reads and reports, and never moves your funds without you.
 - No price prediction. Scores are signals; the future is yours to judge.
+- On the roadmap: **opt-in automated trading** — let the agent buy and sell on your behalf,
+  within limits you set and always under your control.
